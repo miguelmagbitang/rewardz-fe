@@ -1,0 +1,12 @@
+.campaigns-card {
+  margin: 16px;
+  padding: 16px;
+}
+
+.full-width-table {
+  width: 100%;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

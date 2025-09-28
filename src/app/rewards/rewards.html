@@ -1,0 +1,50 @@
+<mat-toolbar color="primary">
+  <span>Rewards</span>
+  <span class="spacer"></span>
+  <button mat-raised-button color="accent" (click)="addReward()">
+    <mat-icon>add</mat-icon> Add Reward
+  </button>
+</mat-toolbar>
+
+<mat-card class="rewards-card">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table">
+
+    <!-- Name -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Name </th>
+      <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+
+    <!-- Points Required -->
+    <ng-container matColumnDef="points">
+      <th mat-header-cell *matHeaderCellDef> Points Required </th>
+      <td mat-cell *matCellDef="let element"> {{element.points}} </td>
+    </ng-container>
+
+    <!-- Availability -->
+    <ng-container matColumnDef="available">
+      <th mat-header-cell *matHeaderCellDef> Available </th>
+      <td mat-cell *matCellDef="let element">
+        <mat-icon [color]="element.available ? 'primary' : 'warn'">
+          {{element.available ? 'check_circle' : 'cancel'}}
+        </mat-icon>
+      </td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button color="primary" (click)="editReward(element)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteReward(element)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</mat-card>
